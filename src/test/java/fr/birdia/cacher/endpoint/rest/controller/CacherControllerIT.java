@@ -48,7 +48,7 @@ class CacherControllerIT extends FacadeIT {
         .thenReturn(
             URI.create("https://example.com/presigned?param1=3&param2=4%20param3=5").toURL());
 
-    var response = subject.getWithCache(encodedUrl, "test-api-key");
+    var response = subject.getWithCache(encodedUrl, "test-value");
 
     verify(bucketComponent, times(1)).upload(any(File.class), eq(bucketKey));
     assertEquals("https://example.com/presigned?param1=3&param2=4%20param3=5", response);
